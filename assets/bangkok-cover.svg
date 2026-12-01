@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 310" role="img" aria-labelledby="title">
+<title id="title">Aoojun — Bangkok field notes</title>
+<defs>
+ <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#141824"/></pattern>
+ <pattern id="streets" width="45" height="31" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 0H45M0 0V31M25 0V20H45" fill="none" stroke="#343641" stroke-width="2"/></pattern>
+ <clipPath id="panel"><path d="M680 0H1080V310H570Z"/></clipPath>
+</defs>
+<path fill="#151824" d="M0 0h1080v310H0z"/>
+<path fill="#292d40" d="M0 65 615 140 0 29zm0 188 609-82L0 282zm126 57 495-119-376 119z"/>
+<g clip-path="url(#panel)">
+ <path fill="#ff754d" d="M500 0h580v310H500z"/><path fill="url(#streets)" d="M500 0h580v310H500z"/>
+ <circle cx="923" cy="60" r="90" fill="#ffce62"/><circle cx="923" cy="60" r="90" fill="url(#dots)" opacity=".28"/>
+ <path d="M783 -18C725 45 917 68 809 120S726 180 806 203 828 270 711 335" fill="none" stroke="#171b28" stroke-width="35"/>
+ <path d="M783 -18C725 45 917 68 809 120S726 180 806 203 828 270 711 335" fill="none" stroke="#9acbcb" stroke-width="24"/>
+ <path d="m692 112 230 109m-26-11 70-40" fill="none" stroke="#fff1ca" stroke-width="6"/>
+ <g fill="#fff1ca" stroke="#171b28" stroke-width="4"><circle cx="704" cy="118" r="7"/><circle cx="802" cy="164" r="9"/><circle cx="897" cy="209" r="7"/><circle cx="963" cy="172" r="7"/></g>
+ <path fill="#171b28" d="M858 310v-52h20v-16h21v68h12v-90h8v-15h7v-20h3v20h7v15h9v90h10v-58h21v-27h29v85h10v-99h11v-14h19v113h9v-71h26v71z"/>
+</g>
+<path d="M677 0 567 310" stroke="#fff1ca" stroke-width="8"/>
+<g font-family="Arial,Helvetica,sans-serif"><text x="45" y="60" fill="#ff946e" font-size="21" font-weight="bold" letter-spacing="4">BANGKOK FIELD NOTES</text>
+<text transform="translate(35 192) skewX(-9)" fill="#ff754d" font-weight="900" font-size="119" textLength="545" lengthAdjust="spacingAndGlyphs">AOOJUN</text>
+<text transform="translate(31 185) skewX(-9)" fill="#fff1ca" font-weight="900" font-size="119" textLength="545" lengthAdjust="spacingAndGlyphs">AOOJUN</text>
+<path d="M43 221h410l-21 6H42z" fill="#ff754d"/>
+<text x="43" y="269" fill="#fff1ca" font-size="23" letter-spacing="2">MAPS  /  DATA  /  WEB</text></g></svg>

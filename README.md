@@ -1,39 +1,13 @@
-<div align="center">
+![Aoojun — Bangkok field notes, illustrated as a manga cover](assets/bangkok-cover.svg)
 
-<sub><code>SYS://PROFILE/ONLINE</code></sub>
+# Pattanachai Sawetbunchoed (Aoojun)
 
-# AoojunHappyman
+I build maps and dashboards in Bangkok. My work often starts with a question about the city: what changes when you look at the same data one district at a time?
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=500&amp;size=18&amp;pause=1100&amp;color=22D3EE&amp;center=true&amp;vCenter=true&amp;width=620&amp;lines=Building+data-powered+web+experiences.;Maps%2C+dashboards+%26+useful+tools.;Learn.+Build.+Refine." alt="Building data-powered web experiences. Maps, dashboards and useful tools. Learn. Build. Refine." />
+**Digital Science & Technology · Mahidol University**  
+[Visit my portfolio ↗](https://aoojunhappyman.github.io/My-Profile/) · [Play the contribution animation ↓](#-my-contribution-adventure)
 
-<br />
-
-<a href="https://github.com/AoojunHappyman"><img src="https://komarev.com/ghpvc/?username=AoojunHappyman&amp;style=flat-square&amp;color=22D3EE&amp;label=PROFILE+VIEWS" alt="Profile views" /></a>
-<img src="https://img.shields.io/badge/PUBLIC%20REPOS-08-34D399?style=flat-square&amp;labelColor=161B22" alt="8 public repositories" />
-<img src="https://img.shields.io/badge/BASED%20IN-BANGKOK-7C3AED?style=flat-square&amp;labelColor=161B22" alt="Based in Bangkok, Thailand" />
-
-<br />
-
-<a href="https://aoojunhappyman.github.io/My-Profile/">Portfolio ↗</a>
-
-</div>
-
----
-
-## ⚡ About Me
-
-```text
-$ whoami
-
-name      = "Pattanachai Sawetbunchoed (Aoojun)"
-focus     = data-driven web apps, dashboards & geospatial interfaces
-education = Digital Science & Technology · Mahidol University
-location  = Bangkok, Thailand
-```
-
-I build practical web projects that turn data into clearer tools and experiences. My repositories range from Bangkok mobility and geospatial dashboards to student wellbeing and personal finance apps.
-
-## 🚀 Featured Projects
+## Projects from the field
 
 <table>
   <tbody>
@@ -67,26 +41,20 @@ I build practical web projects that turn data into clearer tools and experiences
   </tbody>
 </table>
 
-## 🛠️ Tech Arsenal
+## 🍄 My Contribution Adventure
 
-**Languages**<br />
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=161B22" alt="JavaScript" />
-<img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
-<img src="https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML" />
-<img src="https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS" />
+<div align="center">
+  <img src="./dist/contribution-adventure.gif" alt="Original pixel-art adventurer running, jumping and collecting coins across my real GitHub contribution calendar" width="100%" />
+</div>
 
-**Web, data & mapping**<br />
-<img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
-<img src="https://img.shields.io/badge/Flask-161B22?style=flat-square&logo=flask&logoColor=white" alt="Flask" />
-<img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-<img src="https://img.shields.io/badge/PostgreSQL%20%2F%20PostGIS-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL and PostGIS" />
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
-<img src="https://img.shields.io/badge/MapLibre-396CB2?style=flat-square&logo=maplibre&logoColor=white" alt="MapLibre" />
-<img src="https://img.shields.io/badge/Leaflet-199900?style=flat-square&logo=leaflet&logoColor=white" alt="Leaflet" />
-<img src="https://img.shields.io/badge/Chart.js-FF6384?style=flat-square&logo=chartdotjs&logoColor=white" alt="Chart.js" />
-<img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+## Toolbox
+
+| Maps & data | Interfaces | Backend |
+| --- | --- | --- |
+| MapLibre, Leaflet, PostGIS, Chart.js | React, TypeScript, JavaScript, HTML, CSS | Python, Flask, FastAPI, PostgreSQL, MySQL, Docker |
+
+<details>
+<summary><strong>Open the contribution skyline and GitHub stats</strong></summary>
 
 ## 🌃 Contribution Skyline
 
@@ -109,20 +77,4 @@ I build practical web projects that turn data into clearer tools and experiences
   <img src="./dist/activity-graph.svg" alt="GitHub contribution activity graph" width="100%" />
 </div>
 
-## 🍄 My Contribution Adventure
-
-<div align="center">
-  <img src="./dist/contribution-adventure.gif" alt="Original pixel-art adventurer running, jumping and collecting coins across my real GitHub contribution calendar" width="100%" />
-</div>
-
----
-
-<div align="center">
-
-<sub><code>learn → build → refine → repeat</code></sub>
-
-Thanks for visiting my corner of GitHub.
-
-<sub><code>AoojunHappyman@github:~$ exit</code></sub>
-
-</div>
+</details>
