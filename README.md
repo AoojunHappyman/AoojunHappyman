@@ -5,33 +5,37 @@
 I build maps and dashboards in Bangkok. My work often starts with a question about the city: what changes when you look at the same data one district at a time?
 
 **Digital Science & Technology · Mahidol University**  
-[Visit my portfolio ↗](https://aoojunhappyman.github.io/My-Profile/) · [Play the contribution animation ↓](#-my-contribution-adventure)
+[Visit my portfolio ↗](https://aoojunhappyman.github.io/My-Profile/) · [Watch the contribution adventure ↓](#-my-contribution-adventure)
 
-## Projects from the field
+## The project panels
 
 <table>
   <tbody>
     <tr>
       <td width="50%" valign="top">
+        <a href="https://github.com/AoojunHappyman/BKK-Geospatial-Intelligence"><img src="assets/atlas.svg" width="100%" alt="District atlas" /></a><br />
         <strong><a href="https://github.com/AoojunHappyman/BKK-Geospatial-Intelligence">🗺️ BKK Geospatial Intelligence</a></strong><br />
-        An interactive view of Bangkok across 50 districts, combining public datasets with maps, comparisons and data exploration.<br /><br />
+        Pick a district on the map and compare its public data with the rest of Bangkok. All 50 districts are included.<br /><br />
         <sub>React · TypeScript · FastAPI · PostgreSQL/PostGIS · MapLibre</sub>
       </td>
       <td width="50%" valign="top">
+        <a href="https://github.com/AoojunHappyman/BKK-Traffic-Insight"><img src="assets/traffic.svg" width="100%" alt="Traffic survey" /></a><br />
         <strong><a href="https://github.com/AoojunHappyman/BKK-Traffic-Insight">🚦 Bangkok Traffic Insight</a></strong><br />
-        A dashboard for exploring Bangkok traffic survey data by place, time and vehicle type, with map views and CSV/Excel export.<br /><br />
+        Where does traffic build up? Explore Bangkok survey counts by location, time and vehicle type.<br /><br />
         <sub>Python · Flask · MySQL · JavaScript · Leaflet</sub><br />
         <sub><a href="https://bangkok-traffic-insight.onrender.com/">Open live demo ↗</a></sub>
       </td>
     </tr>
     <tr>
       <td width="50%" valign="top">
+        <a href="https://github.com/AoojunHappyman/Exmello"><img src="assets/breath.svg" width="100%" alt="Breathing break" /></a><br />
         <strong><a href="https://github.com/AoojunHappyman/Exmello">🫧 EXMELLO</a></strong><br />
         A student wellbeing app for exam season, with mood check-ins, focus sessions, breathing exercises and short breaks.<br /><br />
         <sub>TypeScript · Python</sub><br />
         <sub><a href="https://exmello.vercel.app/">Open live demo ↗</a></sub>
       </td>
       <td width="50%" valign="top">
+        <a href="https://github.com/AoojunHappyman/Expense-Tracker"><img src="assets/ledger.svg" width="100%" alt="Expense journal" /></a><br />
         <strong><a href="https://github.com/AoojunHappyman/Expense-Tracker">💸 Expense Tracker</a></strong><br />
         A Thai-language personal finance app for recording income and expenses, exploring trends and reviewing spending charts.<br /><br />
         <sub>Python · JavaScript · HTML · CSS · Chart.js</sub><br />
@@ -47,7 +51,7 @@ I build maps and dashboards in Bangkok. My work often starts with a question abo
   <img src="./dist/contribution-adventure.gif" alt="Original pixel-art adventurer running, jumping and collecting coins across my real GitHub contribution calendar" width="100%" />
 </div>
 
-## Toolbox
+## Inside my toolkit
 
 | Maps & data | Interfaces | Backend |
 | --- | --- | --- |
