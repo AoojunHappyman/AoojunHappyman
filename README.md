@@ -13,13 +13,13 @@ I build maps and dashboards in Bangkok. My work often starts with a question abo
   <tbody>
     <tr>
       <td width="50%" valign="top">
-        <a href="https://github.com/AoojunHappyman/BKK-Geospatial-Intelligence"><img src="assets/atlas.svg" width="100%" alt="District atlas" /></a><br />
+        <a href="https://github.com/AoojunHappyman/BKK-Geospatial-Intelligence"><img src="assets/atlas.gif" width="100%" alt="District atlas" /></a><br />
         <strong><a href="https://github.com/AoojunHappyman/BKK-Geospatial-Intelligence">🗺️ BKK Geospatial Intelligence</a></strong><br />
         Pick a district on the map and compare its public data with the rest of Bangkok. All 50 districts are included.<br /><br />
         <sub>React · TypeScript · FastAPI · PostgreSQL/PostGIS · MapLibre</sub>
       </td>
       <td width="50%" valign="top">
-        <a href="https://github.com/AoojunHappyman/BKK-Traffic-Insight"><img src="assets/traffic.svg" width="100%" alt="Traffic survey" /></a><br />
+        <a href="https://github.com/AoojunHappyman/BKK-Traffic-Insight"><img src="assets/traffic.gif" width="100%" alt="Traffic survey" /></a><br />
         <strong><a href="https://github.com/AoojunHappyman/BKK-Traffic-Insight">🚦 Bangkok Traffic Insight</a></strong><br />
         Where does traffic build up? Explore Bangkok survey counts by location, time and vehicle type.<br /><br />
         <sub>Python · Flask · MySQL · JavaScript · Leaflet</sub><br />
@@ -28,14 +28,14 @@ I build maps and dashboards in Bangkok. My work often starts with a question abo
     </tr>
     <tr>
       <td width="50%" valign="top">
-        <a href="https://github.com/AoojunHappyman/Exmello"><img src="assets/breath.svg" width="100%" alt="Breathing break" /></a><br />
+        <a href="https://github.com/AoojunHappyman/Exmello"><img src="assets/breath.gif" width="100%" alt="Breathing break" /></a><br />
         <strong><a href="https://github.com/AoojunHappyman/Exmello">🫧 EXMELLO</a></strong><br />
         A student wellbeing app for exam season, with mood check-ins, focus sessions, breathing exercises and short breaks.<br /><br />
         <sub>TypeScript · Python</sub><br />
         <sub><a href="https://exmello.vercel.app/">Open live demo ↗</a></sub>
       </td>
       <td width="50%" valign="top">
-        <a href="https://github.com/AoojunHappyman/Expense-Tracker"><img src="assets/ledger.svg" width="100%" alt="Expense journal" /></a><br />
+        <a href="https://github.com/AoojunHappyman/Expense-Tracker"><img src="assets/ledger.gif" width="100%" alt="Expense journal" /></a><br />
         <strong><a href="https://github.com/AoojunHappyman/Expense-Tracker">💸 Expense Tracker</a></strong><br />
         A Thai-language personal finance app for recording income and expenses, exploring trends and reviewing spending charts.<br /><br />
         <sub>Python · JavaScript · HTML · CSS · Chart.js</sub><br />
