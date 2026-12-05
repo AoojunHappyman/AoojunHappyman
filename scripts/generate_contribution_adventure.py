@@ -580,7 +580,7 @@ def render_adventure(days: list[ContributionDay], output_path: Path, sprite_path
         append_images=palette_frames[1:],
         duration=FRAME_DURATION_MS,
         loop=0,
-        disposal=2,
+        disposal=1,
         optimize=True,
     )
 
