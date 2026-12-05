@@ -3,30 +3,108 @@
 <style>
 .speed { animation: rush 3s ease-in-out infinite alternate; }
 .signal { stroke-dasharray: 22 330; animation: route 4s linear infinite; }
+.beacon { transform-origin: 802px 156px; animation: ping 2.6s ease-out infinite; }
 @keyframes rush { to { transform: translateX(-19px); opacity: .45; } }
 @keyframes route { from { stroke-dashoffset: 24; } to { stroke-dashoffset: -328; } }
-@media (prefers-reduced-motion: reduce) { .speed, .signal { animation: none; } }
+@keyframes ping { 0% { transform: scale(1); opacity: .85; } 100% { transform: scale(2.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .speed, .signal, .beacon { animation: none; opacity: 0; } }
 </style>
 <defs>
+ <clipPath id="cover-frame"><rect width="1080" height="310" rx="10"/></clipPath>
  <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#141824"/></pattern>
+ <pattern id="dots-left" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#292d40"/></pattern>
  <pattern id="streets" width="45" height="31" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 0H45M0 0V31M25 0V20H45" fill="none" stroke="#343641" stroke-width="2"/></pattern>
  <clipPath id="panel"><path d="M680 0H1080V310H570Z"/></clipPath>
 </defs>
-<path fill="#151824" d="M0 0h1080v310H0z"/>
-<path class="speed" fill="#292d40" d="M0 65 615 140 0 29zm0 188 609-82L0 282zm126 57 495-119-376 119z"/>
-<g clip-path="url(#panel)">
- <path fill="#ff754d" d="M500 0h580v310H500z"/><path fill="url(#streets)" d="M500 0h580v310H500z"/>
- <circle cx="923" cy="60" r="90" fill="#ffce62"/><circle cx="923" cy="60" r="90" fill="url(#dots)" opacity=".28"/>
- <path d="M783 -18C725 45 917 68 809 120S726 180 806 203 828 270 711 335" fill="none" stroke="#171b28" stroke-width="35"/>
- <path d="M783 -18C725 45 917 68 809 120S726 180 806 203 828 270 711 335" fill="none" stroke="#9acbcb" stroke-width="24"/>
- <path d="m692 112 230 109m-26-11 70-40" fill="none" stroke="#fff1ca" stroke-width="6"/>
- <path class="signal" d="M692 112l205 97 69-39" fill="none" stroke="#ffdf56" stroke-width="8" stroke-linecap="round"/>
- <g fill="#fff1ca" stroke="#171b28" stroke-width="4"><circle cx="704" cy="118" r="7"/><circle cx="802" cy="164" r="9"/><circle cx="897" cy="209" r="7"/><circle cx="963" cy="172" r="7"/></g>
- <path fill="#171b28" d="M858 310v-52h20v-16h21v68h12v-90h8v-15h7v-20h3v20h7v15h9v90h10v-58h21v-27h29v85h10v-99h11v-14h19v113h9v-71h26v71z"/>
+
+<g clip-path="url(#cover-frame)">
+ <!-- Left Panel Base & Atmospheric Textures -->
+ <path fill="#151824" d="M0 0h1080v310H0z"/>
+ <path fill="url(#dots-left)" opacity="0.55" d="M0 210h240l-45 100H0z"/>
+ <!-- Topographic contour curves in background -->
+ <g fill="none" stroke="#252a3d" stroke-width="1.5" opacity="0.75">
+  <path d="M-20 265c85-38 165-18 225 45"/>
+  <path d="M-20 292c65-28 125-12 172 32"/>
+  <path d="M410-12c38 48 92 66 176 58"/>
+  <path d="M448-12c28 32 68 44 128 38"/>
+ </g>
+ <!-- Manga speed lines -->
+ <path class="speed" fill="#292d40" d="M0 65 615 140 0 29zm0 188 609-82L0 282zm126 57 495-119-376 119z"/>
+
+ <!-- Right Panel: Bangkok Streets, Sun, Chao Phraya River, Telemetry & Skyline -->
+ <g clip-path="url(#panel)">
+  <path fill="#ff754d" d="M500 0h580v310H500z"/>
+  <path fill="url(#streets)" d="M500 0h580v310H500z"/>
+  <circle cx="923" cy="60" r="90" fill="#ffce62"/>
+  <circle cx="923" cy="60" r="90" fill="url(#dots)" opacity=".28"/>
+
+  <!-- Chao Phraya River with inner current highlight -->
+  <path d="M783 -18C725 45 917 68 809 120S726 180 806 203 828 270 711 335" fill="none" stroke="#171b28" stroke-width="35"/>
+  <path d="M783 -18C725 45 917 68 809 120S726 180 806 203 828 270 711 335" fill="none" stroke="#9acbcb" stroke-width="24"/>
+  <path d="M783 -18C725 45 917 68 809 120S726 180 806 203 828 270 711 335" fill="none" stroke="#e4f7f5" stroke-width="2" stroke-dasharray="14 20" opacity="0.72"/>
+
+  <!-- Telemetry / Transit Route -->
+  <path d="m692 112 205 82 68-40" fill="none" stroke="#fff1ca" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="signal" d="M692 112l205 82 68-40" fill="none" stroke="#ffdf56" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="beacon" cx="802" cy="156" r="10" fill="none" stroke="#fff1ca" stroke-width="2.5"/>
+  <g fill="#fff1ca" stroke="#171b28" stroke-width="4">
+   <circle cx="704" cy="117" r="7"/>
+   <circle cx="802" cy="156" r="9"/>
+   <circle cx="897" cy="194" r="7"/>
+   <circle cx="965" cy="154" r="7" fill="#ffce62"/>
+  </g>
+
+  <!-- Bangkok Skyline (with MahaNakhon pixel notch + Baiyoke spire + lit windows) -->
+  <path fill="#171b28" d="M842 310v-48h19v-14h20v62h11v-72h16v72h10v-122h32v14h-6v10h6v12h-8v12h8v14h-5v10h5v48h10v-48h22v-20h11v68h9v-90h6v-16h4v-24h3v24h4v16h7v90h9v-62h22v-16h19v78z"/>
+  <!-- Lit city windows -->
+  <g fill="#ffce62" opacity="0.9">
+   <rect x="866" y="260" width="4" height="4"/>
+   <rect x="866" y="270" width="4" height="4"/>
+   <rect x="924" y="198" width="4" height="4"/>
+   <rect x="932" y="214" width="4" height="4"/>
+   <rect x="924" y="236" width="4" height="4"/>
+   <rect x="938" y="248" width="4" height="4"/>
+   <rect x="1008" y="206" width="4" height="4"/>
+   <rect x="1016" y="220" width="4" height="4"/>
+   <rect x="1008" y="238" width="4" height="4"/>
+   <rect x="1050" y="252" width="4" height="4"/>
+  </g>
+  <g fill="#9acbcb" opacity="0.85">
+   <rect x="928" y="224" width="4" height="4"/>
+   <rect x="1016" y="252" width="4" height="4"/>
+   <rect x="976" y="250" width="4" height="4"/>
+  </g>
+ </g>
+
+ <!-- Diagonal Comic Panel Divider -->
+ <path d="M677 0 567 310" stroke="#fff1ca" stroke-width="8"/>
+
+ <!-- Left Panel Typography & Cartography Metadata -->
+ <g font-family="Arial,Helvetica,sans-serif">
+  <text x="45" y="56" fill="#ff946e" font-size="20" font-weight="bold" letter-spacing="4">BANGKOK FIELD NOTES</text>
+  <text x="614" y="55" text-anchor="end" fill="#9acbcb" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="bold" letter-spacing="1.5">13.75°N · 100.50°E</text>
+
+  <!-- Offset Shadow + Stroked Title -->
+  <text transform="translate(35 192) skewX(-9)" fill="#ff754d" font-weight="900" font-size="119" textLength="545" lengthAdjust="spacingAndGlyphs">AOOJUN</text>
+  <text transform="translate(31 185) skewX(-9)" fill="#fff1ca" stroke="#151824" stroke-width="7" stroke-linejoin="round" paint-order="stroke fill" font-weight="900" font-size="119" textLength="545" lengthAdjust="spacingAndGlyphs">AOOJUN</text>
+
+  <path d="M43 221h470l-21 6H42z" fill="#ff754d"/>
+  <text x="43" y="268" fill="#fff1ca" font-size="22" font-weight="bold" letter-spacing="2.2">MAPS  /  DATA  /  WEB</text>
+
+  <!-- Issue Pill -->
+  <rect x="404" y="246" width="144" height="27" rx="5" fill="#1a1f30" stroke="#292d40" stroke-width="1.5"/>
+  <text x="476" y="264" text-anchor="middle" fill="#ffce62" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="bold" letter-spacing="1.2">VOL.01 · 50 DIST.</text>
+ </g>
+
+ <!-- Cartographic Corner Crosshairs -->
+ <g stroke="#ff946e" stroke-width="1.5" opacity="0.65">
+  <path d="M18 14v10M13 19h10"/>
+  <path d="M18 286v10M13 291h10"/>
+  <path d="M1062 14v10M1057 19h10" stroke="#171b28"/>
+  <path d="M1062 286v10M1057 291h10" stroke="#fff1ca"/>
+ </g>
 </g>
-<path d="M677 0 567 310" stroke="#fff1ca" stroke-width="8"/>
-<g font-family="Arial,Helvetica,sans-serif"><text x="45" y="60" fill="#ff946e" font-size="21" font-weight="bold" letter-spacing="4">BANGKOK FIELD NOTES</text>
-<text transform="translate(35 192) skewX(-9)" fill="#ff754d" font-weight="900" font-size="119" textLength="545" lengthAdjust="spacingAndGlyphs">AOOJUN</text>
-<text transform="translate(31 185) skewX(-9)" fill="#fff1ca" font-weight="900" font-size="119" textLength="545" lengthAdjust="spacingAndGlyphs">AOOJUN</text>
-<path d="M43 221h410l-21 6H42z" fill="#ff754d"/>
-<text x="43" y="269" fill="#fff1ca" font-size="23" letter-spacing="2">MAPS  /  DATA  /  WEB</text></g></svg>
+
+<!-- Outer Manga Frame Border -->
+<rect x="1.25" y="1.25" width="1077.5" height="307.5" rx="9" fill="none" stroke="#292d40" stroke-width="2.5"/>
+</svg>
