@@ -176,83 +176,91 @@ def load_fixture(path: Path) -> list[ContributionDay]:
 
 
 def make_sprite(stance: str) -> Image.Image:
-    """Draw one original plumber-adventurer pose from simple pixel primitives."""
+    """Draw one original Bangkok night runner pose from simple pixel primitives."""
     image = Image.new("RGBA", SPRITE_LOGICAL_SIZE, (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
-    red = COLORS["red"]
-    red_light = COLORS["red_light"]
-    blue = COLORS["blue"]
-    blue_light = COLORS["blue_light"]
+    coral = COLORS["red"]
+    coral_light = COLORS["red_light"]
+    navy = COLORS["blue"]
+    teal = COLORS["blue_light"]
     skin = COLORS["skin"]
     hair = COLORS["hair"]
+    cream = COLORS["white"]
 
-    # Cap, face, fringe, moustache, nose, and a small star badge.
-    draw.rectangle((4, 1, 10, 2), fill=red)
-    draw.rectangle((3, 3, 11, 3), fill=red_light)
-    draw.rectangle((2, 4, 10, 4), fill=red)
-    draw.point((8, 2), fill=COLORS["white"])
-    draw.rectangle((5, 5, 10, 7), fill=skin)
+    # Backwards-style coral field cap, dark hair, and teal visor/goggles.
+    draw.rectangle((4, 1, 10, 2), fill=coral)
+    draw.rectangle((3, 3, 11, 3), fill=coral_light)
+    draw.rectangle((2, 4, 5, 4), fill=coral)
+    draw.point((8, 2), fill=COLORS["gold"])
+    draw.rectangle((5, 4, 10, 7), fill=skin)
+    draw.rectangle((5, 4, 7, 5), fill=hair)
+    draw.rectangle((8, 5, 11, 5), fill=teal)  # sleek teal visor
     draw.point((4, 6), fill=skin)
-    draw.rectangle((5, 4, 7, 4), fill=hair)
-    draw.point((9, 5), fill=COLORS["background"])
-    draw.rectangle((6, 7, 10, 7), fill=hair)
-    draw.point((11, 6), fill=skin)
 
-    # Shirt and overalls.
-    draw.rectangle((4, 8, 11, 12), fill=red)
-    draw.rectangle((5, 10, 10, 15), fill=blue)
-    draw.rectangle((5, 8, 6, 11), fill=blue_light)
-    draw.rectangle((9, 8, 10, 11), fill=blue_light)
-    draw.point((5, 10), fill=COLORS["gold"])
-    draw.point((10, 10), fill=COLORS["gold"])
+    # Coral bomber jacket, dark navy tee/pants, and teal field-pack strap.
+    draw.rectangle((4, 8, 11, 13), fill=coral)
+    draw.rectangle((6, 8, 9, 12), fill=navy)
+    draw.line((5, 8, 9, 12), fill=teal)
+    draw.point((10, 9), fill=coral_light)
+    draw.rectangle((5, 13, 10, 15), fill=navy)
 
     if stance == "idle":
-        draw.rectangle((2, 9, 3, 11), fill=red)
+        draw.rectangle((2, 9, 3, 11), fill=coral)
         draw.rectangle((2, 12, 3, 13), fill=skin)
-        draw.rectangle((11, 9, 12, 11), fill=red)
+        draw.rectangle((11, 9, 12, 11), fill=coral)
         draw.rectangle((11, 12, 12, 13), fill=skin)
-        draw.rectangle((5, 15, 7, 17), fill=blue)
-        draw.rectangle((9, 15, 11, 17), fill=blue)
+        draw.rectangle((5, 15, 7, 17), fill=navy)
+        draw.rectangle((9, 15, 11, 17), fill=navy)
         draw.rectangle((4, 18, 7, 19), fill=COLORS["boot"])
+        draw.rectangle((6, 18, 7, 18), fill=cream)
         draw.rectangle((9, 18, 12, 19), fill=COLORS["boot_light"])
+        draw.rectangle((11, 18, 12, 18), fill=cream)
     elif stance == "jump":
-        draw.rectangle((2, 6, 3, 8), fill=red)
+        draw.rectangle((2, 6, 3, 8), fill=coral)
         draw.rectangle((1, 5, 2, 6), fill=skin)
-        draw.rectangle((11, 7, 12, 9), fill=red)
+        draw.rectangle((11, 7, 12, 9), fill=coral)
         draw.rectangle((12, 6, 13, 7), fill=skin)
-        draw.rectangle((4, 15, 7, 16), fill=blue)
-        draw.rectangle((9, 15, 12, 16), fill=blue)
+        draw.rectangle((4, 15, 7, 16), fill=navy)
+        draw.rectangle((9, 15, 12, 16), fill=navy)
         draw.rectangle((3, 16, 6, 17), fill=COLORS["boot"])
+        draw.rectangle((5, 16, 6, 16), fill=coral_light)
         draw.rectangle((10, 16, 13, 17), fill=COLORS["boot_light"])
+        draw.rectangle((12, 16, 13, 16), fill=coral_light)
     elif stance == "collect":
-        draw.rectangle((2, 9, 3, 11), fill=red)
+        draw.rectangle((2, 9, 3, 11), fill=coral)
         draw.rectangle((1, 10, 2, 12), fill=skin)
-        draw.rectangle((11, 8, 12, 10), fill=red)
+        draw.rectangle((11, 8, 12, 10), fill=coral)
         draw.rectangle((12, 7, 13, 8), fill=skin)
-        draw.rectangle((5, 15, 7, 17), fill=blue)
-        draw.rectangle((9, 15, 11, 17), fill=blue)
+        draw.rectangle((5, 15, 7, 17), fill=navy)
+        draw.rectangle((9, 15, 11, 17), fill=navy)
         draw.rectangle((4, 18, 7, 19), fill=COLORS["boot"])
+        draw.rectangle((6, 18, 7, 18), fill=cream)
         draw.rectangle((9, 18, 12, 19), fill=COLORS["boot_light"])
+        draw.rectangle((11, 18, 12, 18), fill=cream)
     else:
         swing = stance == "run_b"
         if swing:
-            draw.rectangle((2, 7, 3, 9), fill=red)
+            draw.rectangle((2, 7, 3, 9), fill=coral)
             draw.rectangle((1, 9, 2, 10), fill=skin)
-            draw.rectangle((11, 9, 12, 11), fill=red)
+            draw.rectangle((11, 9, 12, 11), fill=coral)
             draw.rectangle((12, 11, 13, 12), fill=skin)
-            draw.rectangle((4, 15, 7, 16), fill=blue)
-            draw.rectangle((9, 15, 12, 16), fill=blue)
+            draw.rectangle((4, 15, 7, 16), fill=navy)
+            draw.rectangle((9, 15, 12, 16), fill=navy)
             draw.rectangle((2, 17, 6, 18), fill=COLORS["boot"])
+            draw.rectangle((5, 17, 6, 17), fill=coral_light)
             draw.rectangle((10, 17, 14, 18), fill=COLORS["boot_light"])
+            draw.rectangle((13, 17, 14, 17), fill=coral_light)
         else:
-            draw.rectangle((2, 9, 3, 11), fill=red)
+            draw.rectangle((2, 9, 3, 11), fill=coral)
             draw.rectangle((1, 11, 2, 12), fill=skin)
-            draw.rectangle((11, 7, 12, 9), fill=red)
+            draw.rectangle((11, 7, 12, 9), fill=coral)
             draw.rectangle((12, 6, 13, 7), fill=skin)
-            draw.rectangle((5, 15, 7, 17), fill=blue)
-            draw.rectangle((9, 15, 11, 17), fill=blue)
+            draw.rectangle((5, 15, 7, 17), fill=navy)
+            draw.rectangle((9, 15, 11, 17), fill=navy)
             draw.rectangle((3, 18, 7, 19), fill=COLORS["boot"])
+            draw.rectangle((6, 18, 7, 18), fill=cream)
             draw.rectangle((9, 18, 13, 19), fill=COLORS["boot_light"])
+            draw.rectangle((12, 18, 13, 18), fill=cream)
 
     return image.resize(SPRITE_SIZE, Image.Resampling.NEAREST)
 
@@ -313,16 +321,26 @@ def draw_background() -> Image.Image:
         if index % 9 == 0:
             draw.point((x + 1, y), fill=color)
 
+    # Subtle warm dusk sun behind the right skyline, echoing bangkok-cover.svg.
+    sun_cx, sun_cy, sun_r = 975, 224, 38
+    draw.ellipse((sun_cx - sun_r, sun_cy - sun_r, sun_cx + sun_r, sun_cy + sun_r), fill="#3D3129")
+    for sy in range(sun_cy - sun_r, sun_cy + sun_r, 4):
+        for sx in range(sun_cx - sun_r, sun_cx + sun_r, 4):
+            if (sx - sun_cx) ** 2 + (sy - sun_cy) ** 2 <= (sun_r - 2) ** 2:
+                draw.point((sx, sy), fill="#523E30")
+
     # Pixel Bangkok city skyline silhouette echoing bangkok-cover.svg.
     back_towers = [
         (16, 255, 36), (62, 232, 44), (118, 248, 30), (168, 224, 52),
         (235, 246, 38), (296, 228, 46), (364, 252, 34), (420, 218, 56),
         (492, 242, 42), (558, 226, 48), (626, 250, 36), (682, 220, 50),
-        (754, 244, 40), (816, 225, 48), (886, 212, 44), (948, 236, 52),
+        (754, 244, 40), (816, 225, 48), (886, 210, 44), (948, 236, 52),
         (1018, 222, 46),
     ]
-    for bx, by, bw in back_towers:
+    for idx, (bx, by, bw) in enumerate(back_towers):
         draw.rectangle((bx, by, bx + bw, GROUND_TOP), fill="#1A1F30")
+        if idx in (3, 7, 14):  # subtle rooftop spires
+            draw.rectangle((bx + bw // 2 - 1, by - 10, bx + bw // 2, by), fill="#292D40")
 
     front_towers = [
         (0, 268, 48), (88, 256, 38), (206, 264, 42), (332, 254, 46),
@@ -331,6 +349,12 @@ def draw_background() -> Image.Image:
     ]
     for fx, fy, fw in front_towers:
         draw.rectangle((fx, fy, fx + fw, GROUND_TOP), fill="#1E2438")
+        # Sparse low-contrast city lights along the lower skyline.
+        for wy in range(fy + 8, GROUND_TOP - 10, 10):
+            for wx in range(fx + 6, fx + fw - 8, 10):
+                if (wx * 7 + wy * 13) % 5 == 0:
+                    light = "#FFCE62" if (wx + wy) % 3 == 0 else "#4A5270"
+                    draw.rectangle((wx, wy, wx + 2, wy + 2), fill=light)
 
     # Pixel Bangkok street: coral curb with golden highlight and dark asphalt dashes.
     draw.rectangle((0, GROUND_TOP, WIDTH, HEIGHT), fill=COLORS["soil"])
@@ -476,6 +500,7 @@ def make_palette() -> Image.Image:
     colors = list(dict.fromkeys(COLORS.values())) + [
         "#2F6368", "#1B2838", "#7AB3B3", "#FFF1CA", "#B8472A",
         "#D99A2B", "#3B425E", "#1A1F30", "#1E2438", "#353B52", "#8F8B7E",
+        "#3D3129", "#523E30", "#4A5270",
     ]
     swatch = Image.new("RGB", (len(colors), 1))
     for x, color in enumerate(colors):
