@@ -13,7 +13,7 @@
         <style>
           .header {
             font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
-            fill: #22D3EE;
+            fill: #FFCE62;
             animation: fadeInAnimation 0.8s ease-in-out forwards;
           }
           @supports(-moz-appearance: auto) {
@@ -22,7 +22,7 @@
           }
           
     .stat {
-      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #C9D1D9;
+      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #FFF1CA;
     }
     @supports(-moz-appearance: auto) {
       /* Selector detects Firefox */
@@ -33,7 +33,7 @@
       animation: fadeInAnimation 0.3s ease-in-out forwards;
     }
     .rank-text {
-      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #C9D1D9;
+      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #FFF1CA;
       animation: scaleInAnimation 0.3s ease-in-out forwards;
     }
     .rank-percentile-header {
@@ -46,18 +46,18 @@
     .not_bold { font-weight: 400 }
     .bold { font-weight: 700 }
     .icon {
-      fill: #34D399;
+      fill: #FF754D;
       display: block;
     }
 
     .rank-circle-rim {
-      stroke: #22D3EE;
+      stroke: #FFCE62;
       fill: none;
       stroke-width: 6;
       opacity: 0.2;
     }
     .rank-circle {
-      stroke: #22D3EE;
+      stroke: #FFCE62;
       stroke-dasharray: 250;
       fill: none;
       stroke-width: 6;
@@ -116,10 +116,10 @@
           y="0.5"
           rx="4.5"
           height="99%"
-          stroke="#e4e2e2"
+          stroke="#292D40"
           width="466"
-          fill="#0D1117"
-          stroke-opacity="0"
+          fill="#151824"
+          stroke-opacity="1"
         />
 
         

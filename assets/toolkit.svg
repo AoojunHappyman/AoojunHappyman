@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 282" role="img" aria-labelledby="toolkit-title">
+<title id="toolkit-title">Inside my toolkit — Maps &amp; data, Interfaces, Backend</title>
+<defs>
+  <pattern id="tk-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.4" fill="#10131d"/>
+  </pattern>
+  <pattern id="tk-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+    <path d="M0 0H36M0 0V36" fill="none" stroke="#1f2436" stroke-width="1"/>
+  </pattern>
+</defs>
+
+<!-- Manga Sheet Base -->
+<rect width="1080" height="282" rx="10" fill="#151824"/>
+<rect width="1080" height="282" rx="10" fill="url(#tk-grid)" opacity="0.65"/>
+<path fill="#292d40" opacity="0.55" d="M0 18 420 56 0 42zm1080 220-380-36 380 12z"/>
+<rect x="2" y="2" width="1076" height="278" rx="9" fill="none" stroke="#292d40" stroke-width="2"/>
+
+<!-- Header Strip -->
+<g font-family="Arial,Helvetica,sans-serif">
+  <text x="32" y="38" fill="#ff946e" font-size="15" font-weight="bold" letter-spacing="3.5">FIELD KIT  //  STACK &amp; TOOLS</text>
+  <path d="M32 48h300l-12 4H32z" fill="#ff754d"/>
+  <text x="1048" y="38" text-anchor="end" fill="#9acbcb" font-size="13" font-weight="bold" letter-spacing="2.5">BANGKOK EDITION</text>
+</g>
+
+<!-- PANEL 01: MAPS & DATA -->
+<g>
+  <rect x="34" y="74" width="328" height="184" rx="8" fill="#0d0f18"/>
+  <rect x="28" y="68" width="328" height="184" rx="8" fill="#1a1f30" stroke="#9acbcb" stroke-width="2"/>
+  <path d="M28 76a8 8 0 0 1 8-8h312a8 8 0 0 1 8 8v4H28z" fill="#9acbcb"/>
+  <rect x="248" y="88" width="92" height="58" fill="url(#tk-dots)" opacity="0.65"/>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="46" y="102" fill="#9acbcb" font-size="11" font-weight="bold" letter-spacing="2">PANEL 01 · SPATIAL</text>
+    <text x="46" y="128" fill="#fff1ca" font-size="22" font-weight="900">Maps &amp; data</text>
+  </g>
+  <!-- Pills -->
+  <g font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" text-anchor="middle">
+    <rect x="46" y="148" width="106" height="36" rx="6" fill="#151824" stroke="#9acbcb" stroke-width="1.8"/>
+    <text x="99" y="171" fill="#fff1ca">MapLibre</text>
+
+    <rect x="162" y="148" width="94" height="36" rx="6" fill="#151824" stroke="#9acbcb" stroke-width="1.8"/>
+    <text x="209" y="171" fill="#fff1ca">Leaflet</text>
+
+    <rect x="46" y="194" width="98" height="36" rx="6" fill="#151824" stroke="#9acbcb" stroke-width="1.8"/>
+    <text x="95" y="217" fill="#fff1ca">PostGIS</text>
+
+    <rect x="154" y="194" width="102" height="36" rx="6" fill="#151824" stroke="#9acbcb" stroke-width="1.8"/>
+    <text x="205" y="217" fill="#fff1ca">Chart.js</text>
+  </g>
+</g>
+
+<!-- PANEL 02: INTERFACES -->
+<g>
+  <rect x="382" y="74" width="328" height="184" rx="8" fill="#0d0f18"/>
+  <rect x="376" y="68" width="328" height="184" rx="8" fill="#1a1f30" stroke="#ff754d" stroke-width="2"/>
+  <path d="M376 76a8 8 0 0 1 8-8h312a8 8 0 0 1 8 8v4H376z" fill="#ff754d"/>
+  <rect x="596" y="88" width="92" height="58" fill="url(#tk-dots)" opacity="0.65"/>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="394" y="102" fill="#ff946e" font-size="11" font-weight="bold" letter-spacing="2">PANEL 02 · FRONTEND</text>
+    <text x="394" y="128" fill="#fff1ca" font-size="22" font-weight="900">Interfaces</text>
+  </g>
+  <!-- Pills -->
+  <g font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" text-anchor="middle">
+    <rect x="394" y="148" width="82" height="36" rx="6" fill="#151824" stroke="#ff754d" stroke-width="1.8"/>
+    <text x="435" y="171" fill="#fff1ca">React</text>
+
+    <rect x="486" y="148" width="120" height="36" rx="6" fill="#151824" stroke="#ff754d" stroke-width="1.8"/>
+    <text x="546" y="171" fill="#fff1ca">TypeScript</text>
+
+    <rect x="394" y="194" width="114" height="36" rx="6" fill="#151824" stroke="#ff754d" stroke-width="1.8"/>
+    <text x="451" y="217" fill="#fff1ca">JavaScript</text>
+
+    <rect x="518" y="194" width="76" height="36" rx="6" fill="#151824" stroke="#ff754d" stroke-width="1.8"/>
+    <text x="556" y="217" fill="#fff1ca">HTML</text>
+
+    <rect x="604" y="194" width="66" height="36" rx="6" fill="#151824" stroke="#ff754d" stroke-width="1.8"/>
+    <text x="637" y="217" fill="#fff1ca">CSS</text>
+  </g>
+</g>
+
+<!-- PANEL 03: BACKEND -->
+<g>
+  <rect x="730" y="74" width="328" height="184" rx="8" fill="#0d0f18"/>
+  <rect x="724" y="68" width="328" height="184" rx="8" fill="#1a1f30" stroke="#ffce62" stroke-width="2"/>
+  <path d="M724 76a8 8 0 0 1 8-8h312a8 8 0 0 1 8 8v4H724z" fill="#ffce62"/>
+  <rect x="944" y="88" width="92" height="58" fill="url(#tk-dots)" opacity="0.65"/>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="742" y="102" fill="#ffce62" font-size="11" font-weight="bold" letter-spacing="2">PANEL 03 · SYSTEMS</text>
+    <text x="742" y="128" fill="#fff1ca" font-size="22" font-weight="900">Backend</text>
+  </g>
+  <!-- Pills -->
+  <g font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" text-anchor="middle">
+    <rect x="742" y="148" width="88" height="36" rx="6" fill="#151824" stroke="#ffce62" stroke-width="1.8"/>
+    <text x="786" y="171" fill="#fff1ca">Python</text>
+
+    <rect x="840" y="148" width="94" height="36" rx="6" fill="#151824" stroke="#ffce62" stroke-width="1.8"/>
+    <text x="887" y="171" fill="#fff1ca">FastAPI</text>
+
+    <rect x="944" y="148" width="76" height="36" rx="6" fill="#151824" stroke="#ffce62" stroke-width="1.8"/>
+    <text x="982" y="171" fill="#fff1ca">Flask</text>
+
+    <rect x="742" y="194" width="114" height="36" rx="6" fill="#151824" stroke="#ffce62" stroke-width="1.8"/>
+    <text x="799" y="217" fill="#fff1ca">PostgreSQL</text>
+
+    <rect x="866" y="194" width="78" height="36" rx="6" fill="#151824" stroke="#ffce62" stroke-width="1.8"/>
+    <text x="905" y="217" fill="#fff1ca">MySQL</text>
+
+    <rect x="954" y="194" width="82" height="36" rx="6" fill="#151824" stroke="#ffce62" stroke-width="1.8"/>
+    <text x="995" y="217" fill="#fff1ca">Docker</text>
+  </g>
+</g>
+</svg>

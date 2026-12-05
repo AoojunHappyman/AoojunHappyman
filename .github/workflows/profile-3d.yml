@@ -31,7 +31,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2
         with:
           card: stats
-          options: username=AoojunHappyman&show_icons=true&hide_border=true&bg_color=0D1117&title_color=22D3EE&text_color=C9D1D9&icon_color=34D399
+          options: username=AoojunHappyman&show_icons=true&hide_border=false&bg_color=151824&border_color=292D40&title_color=FFCE62&text_color=FFF1CA&icon_color=FF754D
           path: profile/stats.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -39,14 +39,14 @@ jobs:
         uses: stats-organization/github-readme-stats-action@2c498845f71017821efaad14293ebc736156ef21 # v2
         with:
           card: top-langs
-          options: username=AoojunHappyman&layout=compact&langs_count=6&hide_border=true&bg_color=0D1117&title_color=22D3EE&text_color=C9D1D9
+          options: username=AoojunHappyman&layout=compact&langs_count=6&hide_border=false&bg_color=151824&border_color=292D40&title_color=FFCE62&text_color=FFF1CA
           path: profile/top-langs.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate streak card
         uses: DenverCoder1/github-readme-streak-stats@adbd07609bb771d3510a15ee2f3b31d5fbe5201d # v1
         with:
-          options: user=AoojunHappyman&hide_border=true&background=0D1117&ring=22D3EE&fire=34D399&currStreakLabel=22D3EE&sideLabels=C9D1D9&currStreakNum=C9D1D9&sideNums=C9D1D9
+          options: user=AoojunHappyman&hide_border=false&background=151824&border=292D40&ring=FF754D&fire=FFCE62&currStreakLabel=FFCE62&sideLabels=9ACBCB&currStreakNum=FFF1CA&sideNums=FFF1CA&dates=C8BFA8
           path: profile/streak.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -54,7 +54,7 @@ jobs:
         uses: maurodesouza/github-readme-activity-graph-action@6411849745757299611a795fef822a31ca8d1d02 # v1
         with:
           username: AoojunHappyman
-          options: theme=github-compact&bg_color=0d1117&color=c9d1d9&line=34d399&point=22d3ee&area_color=0d3b2e&area=true&hide_border=true
+          options: theme=github-compact&bg_color=151824&color=FFF1CA&line=FF754D&point=FFCE62&area_color=FF754D&area=true&hide_border=true
           output_path: dist/activity-graph.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 

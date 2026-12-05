@@ -34,39 +34,39 @@ FRAME_COUNT = 112
 FRAME_DURATION_MS = 75
 
 COLORS = {
-    "background": "#0D1117",
-    "background_soft": "#101820",
-    "panel": "#161B22",
-    "border": "#30363D",
-    "muted": "#8B949E",
-    "text": "#C9D1D9",
-    "white": "#F0F6FC",
-    "green_dark": "#0E4429",
-    "green": "#26A641",
-    "green_bright": "#39D353",
-    "gold": "#FFD700",
-    "gold_dark": "#9E6A03",
-    "block": "#D29922",
-    "red": "#E53935",
-    "red_light": "#FF5A4E",
-    "blue": "#2563EB",
-    "blue_light": "#60A5FA",
+    "background": "#151824",
+    "background_soft": "#1A1F2E",
+    "panel": "#1D2233",
+    "border": "#292D40",
+    "muted": "#C8BFA8",
+    "text": "#FFF1CA",
+    "white": "#FFF8E7",
+    "green_dark": "#264D52",
+    "green": "#4B8B8B",
+    "green_bright": "#9ACBCB",
+    "gold": "#FFCE62",
+    "gold_dark": "#C98A2C",
+    "block": "#FF754D",
+    "red": "#FF754D",
+    "red_light": "#FF946E",
+    "blue": "#263F60",
+    "blue_light": "#9ACBCB",
     "skin": "#F2C38B",
-    "hair": "#55351F",
-    "boot": "#7A4328",
-    "boot_light": "#A45A35",
-    "soil": "#30261F",
-    "soil_light": "#4A3428",
-    "grass": "#238636",
-    "grass_light": "#39D353",
+    "hair": "#3D271A",
+    "boot": "#292D40",
+    "boot_light": "#444A66",
+    "soil": "#1B1E2B",
+    "soil_light": "#292D40",
+    "grass": "#D9603B",
+    "grass_light": "#FFCE62",
 }
 
 LEVEL_COLORS = {
-    0: "#161B22",
-    1: "#0E4429",
-    2: "#26A641",
-    3: "#D29922",
-    4: "#FFD700",
+    0: "#1D2233",
+    1: "#264D52",
+    2: "#2F6368",
+    3: "#FF754D",
+    4: "#FFCE62",
 }
 
 
@@ -308,35 +308,52 @@ def draw_background() -> Image.Image:
     for index in range(40):
         x = (index * 193 + 73) % WIDTH
         y = 8 + ((index * 47 + 19) % 265)
-        color = "#202A35" if index % 4 else "#2B3947"
+        color = "#292D40" if index % 4 else "#3B425E"
         draw.point((x, y), fill=color)
         if index % 9 == 0:
             draw.point((x + 1, y), fill=color)
-    draw.polygon([(0, 279), (130, 235), (230, 279), (390, 246), (520, 279), (705, 238), (835, 279), (980, 244), (1080, 270), (1080, GROUND_TOP), (0, GROUND_TOP)], fill="#111922")
-    draw.polygon([(0, 288), (175, 258), (285, 288), (470, 251), (635, 288), (820, 260), (970, 289), (1080, 265), (1080, GROUND_TOP), (0, GROUND_TOP)], fill="#141E27")
 
-    # Pixel ground, with a grass lip and repeating soil blocks.
+    # Pixel Bangkok city skyline silhouette echoing bangkok-cover.svg.
+    back_towers = [
+        (16, 255, 36), (62, 232, 44), (118, 248, 30), (168, 224, 52),
+        (235, 246, 38), (296, 228, 46), (364, 252, 34), (420, 218, 56),
+        (492, 242, 42), (558, 226, 48), (626, 250, 36), (682, 220, 50),
+        (754, 244, 40), (816, 225, 48), (886, 212, 44), (948, 236, 52),
+        (1018, 222, 46),
+    ]
+    for bx, by, bw in back_towers:
+        draw.rectangle((bx, by, bx + bw, GROUND_TOP), fill="#1A1F30")
+
+    front_towers = [
+        (0, 268, 48), (88, 256, 38), (206, 264, 42), (332, 254, 46),
+        (456, 262, 40), (602, 258, 44), (722, 252, 42), (854, 260, 48),
+        (986, 254, 50),
+    ]
+    for fx, fy, fw in front_towers:
+        draw.rectangle((fx, fy, fx + fw, GROUND_TOP), fill="#1E2438")
+
+    # Pixel Bangkok street: coral curb with golden highlight and dark asphalt dashes.
     draw.rectangle((0, GROUND_TOP, WIDTH, HEIGHT), fill=COLORS["soil"])
     draw.rectangle((0, GROUND_TOP, WIDTH, GROUND_TOP + 7), fill=COLORS["grass"])
     draw.rectangle((0, GROUND_TOP, WIDTH, GROUND_TOP + 2), fill=COLORS["grass_light"])
-    for x in range(0, WIDTH, 24):
-        draw.rectangle((x, GROUND_TOP + 8, x + 23, GROUND_TOP + 29), outline=COLORS["soil_light"], width=1)
-        draw.rectangle((x + 5, GROUND_TOP + 14, x + 8, GROUND_TOP + 17), fill="#5B3D2C")
+    for x in range(0, WIDTH, 36):
+        draw.rectangle((x, GROUND_TOP + 8, x + 35, GROUND_TOP + 48), outline=COLORS["soil_light"], width=1)
+        draw.rectangle((x + 6, GROUND_TOP + 22, x + 22, GROUND_TOP + 25), fill="#353B52")
     return image
 
 
 def draw_pipe(draw: ImageDraw.ImageDraw, x: int) -> None:
     y = GROUND_TOP - 36
-    draw.rectangle((x + 4, y + 7, x + 25, GROUND_TOP), fill="#238636")
-    draw.rectangle((x, y, x + 29, y + 10), fill="#39D353", outline="#0E4429", width=2)
-    draw.rectangle((x + 7, y + 12, x + 11, GROUND_TOP - 2), fill="#2EA043")
-    draw.rectangle((x + 21, y + 12, x + 25, GROUND_TOP - 2), fill="#196C2E")
+    draw.rectangle((x + 4, y + 7, x + 25, GROUND_TOP), fill="#4B8B8B")
+    draw.rectangle((x, y, x + 29, y + 10), fill="#9ACBCB", outline="#264D52", width=2)
+    draw.rectangle((x + 7, y + 12, x + 11, GROUND_TOP - 2), fill="#7AB3B3")
+    draw.rectangle((x + 21, y + 12, x + 25, GROUND_TOP - 2), fill="#264D52")
 
 
 def draw_flag(draw: ImageDraw.ImageDraw, x: int, celebration: bool = False) -> None:
-    draw.rectangle((x, GROUND_TOP - 75, x + 3, GROUND_TOP), fill="#8B949E")
+    draw.rectangle((x, GROUND_TOP - 75, x + 3, GROUND_TOP), fill=COLORS["muted"])
     draw.ellipse((x - 2, GROUND_TOP - 80, x + 6, GROUND_TOP - 72), fill=COLORS["gold"])
-    flag_color = COLORS["green_bright"] if celebration else COLORS["red"]
+    flag_color = COLORS["green_bright"] if celebration else COLORS["block"]
     draw.polygon([(x + 4, GROUND_TOP - 74), (x + 38, GROUND_TOP - 64), (x + 4, GROUND_TOP - 54)], fill=flag_color)
     draw.rectangle((x + 5, GROUND_TOP - 69, x + 15, GROUND_TOP - 65), fill=COLORS["white"])
 
@@ -344,7 +361,7 @@ def draw_flag(draw: ImageDraw.ImageDraw, x: int, celebration: bool = False) -> N
 def draw_coin(draw: ImageDraw.ImageDraw, cx: int, cy: int) -> None:
     # Tiny original coin mark; the shine is drawn as square pixels for crisp scaling.
     draw.ellipse((cx - 3, cy - 5, cx + 3, cy + 5), fill=COLORS["gold_dark"], outline=COLORS["gold"])
-    draw.rectangle((cx - 1, cy - 3, cx + 1, cy + 3), fill="#FFF2A6")
+    draw.rectangle((cx - 1, cy - 3, cx + 1, cy + 3), fill="#FFF1CA")
     draw.point((cx - 1, cy - 2), fill=COLORS["white"])
 
 
@@ -352,23 +369,23 @@ def draw_cell(draw: ImageDraw.ImageDraw, item: ContributionDay, grid_left: int) 
     x = grid_left + item.week * PITCH
     y = GRID_TOP + item.row * PITCH
     if item.level == 0:
-        draw.rounded_rectangle((x, y, x + CELL - 1, y + CELL - 1), radius=2, fill=LEVEL_COLORS[0], outline="#21262D")
+        draw.rounded_rectangle((x, y, x + CELL - 1, y + CELL - 1), radius=2, fill=LEVEL_COLORS[0], outline="#292D40")
     elif item.level == 1:
-        draw.rounded_rectangle((x, y, x + CELL - 1, y + CELL - 1), radius=2, fill="#111922", outline="#1F6F43")
+        draw.rounded_rectangle((x, y, x + CELL - 1, y + CELL - 1), radius=2, fill="#1B2838", outline="#4B8B8B")
         draw.rectangle((x + 2, y + 7, x + CELL - 3, y + 10), fill=COLORS["green"])
         draw.point((x + 3, y + 6), fill=COLORS["green_bright"])
     elif item.level == 2:
-        draw.rounded_rectangle((x, y, x + CELL - 1, y + CELL - 1), radius=2, fill=COLORS["green_dark"], outline=COLORS["green"])
+        draw.rounded_rectangle((x, y, x + CELL - 1, y + CELL - 1), radius=2, fill=COLORS["green_dark"], outline=COLORS["green_bright"])
         draw_coin(draw, x + CELL // 2, y + CELL // 2)
     elif item.level == 3:
-        draw.rectangle((x, y, x + CELL - 1, y + CELL - 1), fill=COLORS["block"], outline=COLORS["gold_dark"])
-        draw.line((x, y + 5, x + CELL - 1, y + 5), fill=COLORS["gold_dark"])
-        draw.line((x + CELL // 2, y, x + CELL // 2, y + 4), fill=COLORS["gold_dark"])
-        draw.line((x + 3, y + 6, x + 3, y + CELL - 1), fill="#F0B72F")
+        draw.rectangle((x, y, x + CELL - 1, y + CELL - 1), fill=COLORS["block"], outline="#B8472A")
+        draw.line((x, y + 5, x + CELL - 1, y + 5), fill="#B8472A")
+        draw.line((x + CELL // 2, y, x + CELL // 2, y + 4), fill="#B8472A")
+        draw.line((x + 3, y + 6, x + 3, y + CELL - 1), fill="#FF946E")
     else:
         draw.rectangle((x, y, x + CELL - 1, y + CELL - 1), fill=COLORS["gold"], outline=COLORS["gold_dark"])
-        draw.rectangle((x + 2, y + 2, x + CELL - 4, y + 4), fill="#FFF2A6")
-        draw.rectangle((x + 3, y + 7, x + 8, y + 8), fill="#D99A00")
+        draw.rectangle((x + 2, y + 2, x + CELL - 4, y + 4), fill="#FFF1CA")
+        draw.rectangle((x + 3, y + 7, x + 8, y + 8), fill="#D99A2B")
 
 
 def draw_grid(image: Image.Image, days: list[ContributionDay], columns: int, grid_left: int) -> None:
@@ -386,14 +403,17 @@ def draw_grid(image: Image.Image, days: list[ContributionDay], columns: int, gri
         week_day = first_sunday + timedelta(days=7 * week)
         month_key = (week_day.year, week_day.month)
         if month_key != last_month:
-            label = week_day.strftime("%b").upper()
-            draw.text((grid_left + week * PITCH, GRID_TOP - 18), label, font=month_font, fill=COLORS["muted"])
+            # Skip a 1-week partial month at column 0 so its label does not collide with column 1.
+            next_week_month = (week_day + timedelta(days=7)).month
+            if not (week == 0 and next_week_month != week_day.month):
+                label = week_day.strftime("%b").upper()
+                draw.text((grid_left + week * PITCH, GRID_TOP - 18), label, font=month_font, fill=COLORS["muted"])
             last_month = month_key
         for item in by_week[week]:
             draw_cell(draw, item, grid_left)
 
     for row, label in ((1, "M"), (3, "W"), (5, "F")):
-        draw.text((grid_left - 18, GRID_TOP + row * PITCH + 2), label, font=row_font, fill="#6E7681")
+        draw.text((grid_left - 18, GRID_TOP + row * PITCH + 2), label, font=row_font, fill="#8F8B7E")
 
 
 def draw_legend(draw: ImageDraw.ImageDraw, grid_left: int) -> None:
@@ -425,19 +445,19 @@ def draw_hud(
     font = load_font(13)
     small_font = load_font(10)
     y = 25
-    draw.text((grid_left + 18, y), "WORLD 1-1", font=font, fill=COLORS["gold"])
+    draw.text((grid_left + 18, y), "BKK RUN 1-1", font=font, fill=COLORS["gold"])
     draw.rectangle((grid_left + 166, 22, grid_left + 167, 42), fill=COLORS["border"])
     draw.text((grid_left + 187, y), f"COINS {collected_coins:03d}", font=font, fill=COLORS["gold"])
     draw.rectangle((grid_left + 351, 22, grid_left + 352, 42), fill=COLORS["border"])
     draw.text((grid_left + 372, y), f"CONTRIBUTIONS {total_contributions:04d}", font=font, fill=COLORS["text"])
-    draw.text((grid_left + grid_width - 103, y + 1), "AOOJUN", font=small_font, fill=COLORS["green_bright"])
+    draw.text((grid_left + grid_width - 103, y + 1), "AOOJUN", font=small_font, fill=COLORS["red_light"])
 
     bar_y = 62
     bar_right = grid_left + grid_width
-    draw.rounded_rectangle((grid_left, bar_y, bar_right, bar_y + 5), radius=2, fill="#21262D")
+    draw.rounded_rectangle((grid_left, bar_y, bar_right, bar_y + 5), radius=2, fill=COLORS["border"])
     fill_right = grid_left + int(grid_width * max(0.0, min(1.0, progress)))
     if fill_right > grid_left:
-        draw.rounded_rectangle((grid_left, bar_y, fill_right, bar_y + 5), radius=2, fill=COLORS["green_bright"])
+        draw.rounded_rectangle((grid_left, bar_y, fill_right, bar_y + 5), radius=2, fill=COLORS["block"])
         draw.rectangle((max(grid_left, fill_right - 3), bar_y, fill_right, bar_y + 5), fill=COLORS["gold"])
 
 
@@ -453,7 +473,10 @@ def draw_coin_burst(draw: ImageDraw.ImageDraw, x: int, y: int, frame: int, peak:
 
 
 def make_palette() -> Image.Image:
-    colors = list(dict.fromkeys(COLORS.values())) + ["#21262D", "#1F6F43", "#FFF2A6", "#F0B72F", "#D99A00", "#202A35", "#2B3947", "#111922", "#141E27", "#5B3D2C"]
+    colors = list(dict.fromkeys(COLORS.values())) + [
+        "#2F6368", "#1B2838", "#7AB3B3", "#FFF1CA", "#B8472A",
+        "#D99A2B", "#3B425E", "#1A1F30", "#1E2438", "#353B52", "#8F8B7E",
+    ]
     swatch = Image.new("RGB", (len(colors), 1))
     for x, color in enumerate(colors):
         swatch.putpixel((x, 0), Image.new("RGB", (1, 1), color).getpixel((0, 0)))
@@ -484,7 +507,7 @@ def render_adventure(days: list[ContributionDay], output_path: Path, sprite_path
     draw_pipe(draw, start_pipe_x)
     draw_flag(draw, finish_x)
     # A subtle date rail makes the graph read as a left-to-right course.
-    draw.rectangle((grid_left, GRID_TOP + 7 * PITCH + 3, grid_right, GRID_TOP + 7 * PITCH + 4), fill="#21262D")
+    draw.rectangle((grid_left, GRID_TOP + 7 * PITCH + 3, grid_right, GRID_TOP + 7 * PITCH + 4), fill=COLORS["border"])
 
     travel_start = -SPRITE_SIZE[0] - 4
     travel_end = finish_x - SPRITE_SIZE[0] // 2
